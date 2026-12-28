@@ -23,7 +23,7 @@ jobs:
           for dir in Lab2/*/; do
             if [ -f "$dir/package.json" ] && ls "$dir"/src/*.test.* >/dev/null 2>&1; then
               echo "=== Testing $dir ==="
-              (cd "$dir" && npm install --no-audit --no-fund --ignore-scripts && npm test)
+              (cd "$dir" && npm install --no-audit --no-fund --ignore-scripts && npm test -- --watchAll=false)
             fi
           done
 
