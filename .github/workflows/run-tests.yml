@@ -12,6 +12,7 @@ jobs:
   lab2:
     name: Lab2 Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,13 +23,14 @@ jobs:
           for dir in Lab2/*/; do
             if [ -f "$dir/package.json" ] && ls "$dir"/src/*.test.* >/dev/null 2>&1; then
               echo "=== Testing $dir ==="
-              (cd "$dir" && npm install --no-audit --no-fund && npm test)
+              (cd "$dir" && npm install --no-audit --no-fund --ignore-scripts && npm test)
             fi
           done
 
   lab3:
     name: Lab3 Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,13 +41,14 @@ jobs:
           for dir in Lab3/*/; do
             if [ -f "$dir/package.json" ] && ls "$dir"/src/*.test.* >/dev/null 2>&1; then
               echo "=== Testing $dir ==="
-              (cd "$dir" && npm install --no-audit --no-fund && npm test)
+              (cd "$dir" && npm install --no-audit --no-fund --ignore-scripts && npm test)
             fi
           done
 
   lab4:
     name: Lab4 Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,6 +59,6 @@ jobs:
           for dir in Lab4/*/; do
             if [ -f "$dir/package.json" ] && ls "$dir"/src/*.test.* >/dev/null 2>&1; then
               echo "=== Testing $dir ==="
-              (cd "$dir" && npm install --no-audit --no-fund && npm test)
+              (cd "$dir" && npm install --no-audit --no-fund --ignore-scripts && npm test)
             fi
           done
